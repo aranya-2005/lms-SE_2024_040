@@ -56,6 +56,8 @@ public class Member implements Comparable<Member> {
         setBorrowedCount(borrowedCount + 1);
     }
 
+    public void decrementBorrowedCount() {setBorrowedCount(borrowedCount - 1);}
+
     @Override
     public String toString() {
         return getClass().getSimpleName()+ "{id='" + memberId + "', name='" + name+ "', borrowedCount=" + borrowedCount+ ", limit=" + maxBorrowLimit + "}";
