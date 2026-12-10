@@ -4,15 +4,7 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="4bfccb1c-6261-45ba-94da-7b38878f1ec8" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/src/lms/exception/ItemNotAvailableException.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/lms/exception/MemberNotFoundException.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/lms/Main.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/lms/Main.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/lms/model/Loanable.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/lms/model/Loanable.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/lms/model/Member.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/lms/model/Member.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/lms/service/Library.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/lms/service/Library.java" afterDir="false" />
-    </list>
+    <list default="true" id="4bfccb1c-6261-45ba-94da-7b38878f1ec8" name="Changes" comment="" />
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -47,60 +39,60 @@
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
       <entry key="MS100" value="0.0" />
-      <entry key="MS500" value="2.332612442801664E-112" />
-      <entry key="S2" value="1.2358354447931544E-28" />
-      <entry key="S5" value="6.8672721496470105E-12" />
-      <entry key="S10" value="2.620565897444068E-6" />
-      <entry key="S30" value="0.014299793073383709" />
-      <entry key="S60" value="0.1601385416560831" />
-      <entry key="M2" value="0.7780899459101036" />
-      <entry key="M5" value="2.6025883932231415" />
-      <entry key="M10" value="4.163886135390045" />
-      <entry key="M15" value="4.9205863173644415" />
-      <entry key="M30" value="5.849718540613995" />
-      <entry key="H1" value="6.393592055089094" />
-      <entry key="H2" value="6.688466291726176" />
-      <entry key="H4" value="6.842082380360918" />
-      <entry key="D1" value="6.9733756710241455" />
-      <entry key="W1" value="6.996188981966438" />
+      <entry key="MS500" value="2.8706748252271427E-231" />
+      <entry key="S2" value="2.3147068676303103E-58" />
+      <entry key="S5" value="8.826700690024197E-24" />
+      <entry key="S10" value="2.9709966061564236E-12" />
+      <entry key="S30" value="1.4910725549635977E-4" />
+      <entry key="S60" value="0.016352357790455484" />
+      <entry key="M2" value="0.24864060822941564" />
+      <entry key="M5" value="1.6490065890316499" />
+      <entry key="M10" value="3.3144181312420296" />
+      <entry key="M15" value="4.226256211688488" />
+      <entry key="M30" value="5.42131265275281" />
+      <entry key="H1" value="6.155022777028457" />
+      <entry key="H2" value="6.562493913221" />
+      <entry key="H4" value="6.777343290326647" />
+      <entry key="D1" value="6.962335168205182" />
+      <entry key="W1" value="6.994605532697988" />
     </decayedCancelled>
     <decayedSelected>
-      <entry key="MS100" value="1.0000000000000018" />
-      <entry key="MS500" value="1.001129578304595" />
-      <entry key="S2" value="1.183328120338278" />
-      <entry key="S5" value="1.5073762457090634" />
-      <entry key="S10" value="1.7189780574827496" />
-      <entry key="S30" value="2.0816553657003425" />
-      <entry key="S60" value="2.3861918763374916" />
-      <entry key="M2" value="2.8467787347490603" />
-      <entry key="M5" value="5.519297268384836" />
-      <entry key="M10" value="9.866893016992625" />
-      <entry key="M15" value="12.607146501269353" />
-      <entry key="M30" value="16.48426402088197" />
-      <entry key="H1" value="18.9980132430467" />
-      <entry key="H2" value="20.43221434812507" />
-      <entry key="H4" value="21.198627560180853" />
-      <entry key="D1" value="21.863940801018348" />
-      <entry key="W1" value="21.980500891058448" />
+      <entry key="MS100" value="1.0" />
+      <entry key="MS500" value="1.0" />
+      <entry key="S2" value="1.0" />
+      <entry key="S5" value="1.0000000000053986" />
+      <entry key="S10" value="1.0000045788414822" />
+      <entry key="S30" value="1.043615552578751" />
+      <entry key="S60" value="1.4529915752074738" />
+      <entry key="M2" value="2.556730609327752" />
+      <entry key="M5" value="5.770511265084176" />
+      <entry key="M10" value="10.449877066019926" />
+      <entry key="M15" value="13.548799406781244" />
+      <entry key="M30" value="18.132087583207042" />
+      <entry key="H1" value="21.215288825023528" />
+      <entry key="H2" value="23.01012325238108" />
+      <entry key="H4" value="23.979328053155058" />
+      <entry key="D1" value="24.826192733442866" />
+      <entry key="W1" value="24.97507826956683" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="7.078760007076632E-7" />
-      <entry key="MS500" value="0.05920312488366439" />
-      <entry key="S2" value="0.6263436439978397" />
-      <entry key="S5" value="1.2005974389933836" />
-      <entry key="S10" value="1.5430903715222941" />
-      <entry key="S30" value="2.0282810368617783" />
-      <entry key="S60" value="2.5086935900072924" />
-      <entry key="M2" value="3.599618499219649" />
-      <entry key="M5" value="8.097693123992654" />
-      <entry key="M10" value="14.008693619328238" />
-      <entry key="M15" value="17.50899819937469" />
-      <entry key="M30" value="22.321840626029356" />
-      <entry key="H1" value="25.384648520446643" />
-      <entry key="H2" value="27.116951426156344" />
-      <entry key="H4" value="28.038778560572766" />
-      <entry key="D1" value="28.836984936070316" />
-      <entry key="W1" value="28.976642269774064" />
+      <entry key="MS100" value="1.6953328727084545E-6" />
+      <entry key="MS500" value="0.07012146753315528" />
+      <entry key="S2" value="0.5145916669272532" />
+      <entry key="S5" value="0.766628745750509" />
+      <entry key="S10" value="0.8755775469787582" />
+      <entry key="S30" value="0.9991163166029783" />
+      <entry key="S60" value="1.4406200310698856" />
+      <entry key="M2" value="2.7816646453653786" />
+      <entry key="M5" value="7.3961171247621404" />
+      <entry key="M10" value="13.742211941466127" />
+      <entry key="M15" value="17.755841898725112" />
+      <entry key="M30" value="23.540521241705775" />
+      <entry key="H1" value="27.362784097031817" />
+      <entry key="H2" value="29.5685386174237" />
+      <entry key="H4" value="30.754547332628636" />
+      <entry key="D1" value="31.788161582819928" />
+      <entry key="W1" value="31.969631161963918" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -117,6 +109,7 @@
   </component>
   <component name="PropertiesComponent"><![CDATA[{
   "keyToString": {
+    "Application.GuiMain.executor": "Run",
     "Application.Main.executor": "Run",
     "ModuleVcsDetector.initialDetectionPerformed": "true",
     "RunOnceActivity.MCP Project settings loaded": "true",
@@ -125,12 +118,14 @@
     "RunOnceActivity.typescript.service.memoryLimit.init": "true",
     "codeWithMe.voiceChat.enabledByDefault": "false",
     "com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultModelSelectionForGA.v1": "true",
-    "git-widget-placeholder": "week4-abstraction-interfaces",
+    "git-widget-placeholder": "week8-gui-layouts",
     "junie.onboarding.icon.badge.shown": "true",
     "kotlin-language-version-configured": "true",
-    "last_opened_file_path": "D:/lms-SE_2024_040/src/lms/model",
+    "last_opened_file_path": "D:/lms-SE_2024_040/docs",
     "node.js.detected.package.eslint": "true",
+    "node.js.detected.package.jshint": "true",
     "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.jshint": "",
     "node.js.selected.package.tslint": "(autodetect)",
     "nodejs_package_manager_path": "npm",
     "onboarding.tips.debug.path": "D:/lms-SE_2024_040/src/Main.java",
@@ -139,13 +134,13 @@
 }]]></component>
   <component name="RecentsManager">
     <key name="CopyFile.RECENT_KEYS">
-      <recent name="D:\lms-SE_2024_040\src\lms\model" />
       <recent name="D:\lms-SE_2024_040\docs" />
+      <recent name="D:\lms-SE_2024_040\src\lms\model" />
     </key>
   </component>
   <component name="RunManager">
-    <configuration name="Main" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
-      <option name="MAIN_CLASS_NAME" value="lms.Main" />
+    <configuration name="GuiMain" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
+      <option name="MAIN_CLASS_NAME" value="lms.GuiMain" />
       <module name="lms-SE_2024_040" />
       <extension name="coverage">
         <pattern>
@@ -159,7 +154,7 @@
     </configuration>
     <recent_temporary>
       <list>
-        <item itemvalue="Application.Main" />
+        <item itemvalue="Application.GuiMain" />
       </list>
     </recent_temporary>
   </component>
