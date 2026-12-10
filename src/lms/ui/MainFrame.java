@@ -75,7 +75,6 @@ public class MainFrame extends JFrame {
         return wrapper;
     }
 
-    /** SOUTH: status label on the left, FlowLayout button row on the right. */
     private JPanel buildBottomBar() {
         JPanel buttons = new JPanel(new FlowLayout(FlowLayout.RIGHT));
         buttons.add(borrowButton);
@@ -95,7 +94,6 @@ public class MainFrame extends JFrame {
                     item.getTitle(),
                     typeOf(item),
                     detailOf(item)
-//                    item.isAvailable() ? "Available" : "On loan"
             });
         }
     }
