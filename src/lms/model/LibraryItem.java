@@ -1,16 +1,16 @@
-
 package lms.model;
+
+import lms.exception.ItemNotAvailableException;
 
 public abstract class LibraryItem implements Loanable {
 
     private String id;
     private String title;
-    private boolean isBorrowed;
+    private Member borrower;
 
     public LibraryItem(String id, String title) {
         setId(id);
         setTitle(title);
-        this.isBorrowed = false;
     }
 
     public String getId() {
@@ -22,7 +22,19 @@ public abstract class LibraryItem implements Loanable {
     }
 
     public boolean isBorrowed() {
-        return isBorrowed;
+        return borrower != null;
+    }
+
+    public Member getBorrower() {
+        return borrower;
+    }
+
+    public String getType() {
+        return getClass().getSimpleName();
+    }
+
+    public String getDetail() {
+        return "";
     }
 
     public void setId(String id) {
@@ -39,34 +51,35 @@ public abstract class LibraryItem implements Loanable {
         this.title = title;
     }
 
-    public void borrowItem() {
-        isBorrowed = true;
-    }
-
     public double calculateLateFee(int daysLate) {
         return daysLate * 10.0;
     }
 
     @Override
     public String toString() {
-        return getClass().getSimpleName() + "{id='" + id+ "', title='" + title+ "', borrowed=" + isBorrowed + "}";
+        return getClass().getSimpleName() + "{id='" + id + "', title='" + title
+                + "', borrowed=" + isBorrowed() + "}";
     }
 
     @Override
-    public void loan(Member member) {
-        if(isBorrowed || member.getBorrowedCount() >= member.getMaxBorrowLimit()){
-            System.out.println(title + " is already on loan.");
-            return;
+    public void loan(Member member) throws ItemNotAvailableException {
+        if (isBorrowed()) {
+            throw new ItemNotAvailableException(title + " is already on loan.");
         }
-        isBorrowed = true;
+        if (member.getBorrowedCount() >= member.getMaxBorrowLimit()) {
+            throw new ItemNotAvailableException(
+                    member.getName() + " has reached the borrowing limit.");
+        }
+        borrower = member;
         member.incrementBorrowedCount();
-        System.out.println(title +  " loaned to " + member.getName());
     }
 
     @Override
-    public void returnItem() {
-        isBorrowed = false;
-        System.out.println(title + " returned.");
+    public void returnItem() throws ItemNotAvailableException {
+        if (!isBorrowed()) {
+            throw new ItemNotAvailableException(title + " is not on loan.");
+        }
+        borrower.decrementBorrowedCount();
+        borrower = null;
     }
-
 }
