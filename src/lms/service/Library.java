@@ -47,8 +47,9 @@ public class Library {
     }
 
 
-    public Member findMember(String memberId) {
-        return members.findById(memberId).orElseThrow(() -> new MemberNotFoundException(memberId));
+    public Member findMember(String memberId) throws MemberNotFoundException {
+        return members.findById(memberId)
+                .orElseThrow(() -> new MemberNotFoundException(memberId));
     }
 
     public LibraryItem findItem(String itemId) throws ItemNotAvailableException {
@@ -57,7 +58,7 @@ public class Library {
         return found.get();
     }
 
-    public void borrowItem(String itemId, String memberId) throws ItemNotAvailableException {
+    public void borrowItem(String itemId, String memberId) throws ItemNotAvailableException ,MemberNotFoundException{
         Member member = findMember(memberId);
         LibraryItem item = findItem(itemId);
         item.loan(member);

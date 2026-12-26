@@ -96,15 +96,13 @@ public class MainFrame extends JFrame {
         refreshTable();
     }
 
-    // ------------------------------------------------------------------
-    // EVENTS: "when this happens, run that"
-    // ------------------------------------------------------------------
+
     private void wireEvents() {
         addButton.addActionListener(e -> onAdd());
         borrowButton.addActionListener(e -> onBorrow());
         returnButton.addActionListener(e -> onReturn());
         searchButton.addActionListener(e -> refreshTable());
-        searchField.addActionListener(e -> refreshTable());   // Enter key
+        searchField.addActionListener(e -> refreshTable());  
         reportButton.addActionListener(e -> JOptionPane.showMessageDialog(this,
                 controller.loanReport(), "Loan report", JOptionPane.INFORMATION_MESSAGE));
     }
@@ -131,6 +129,8 @@ public class MainFrame extends JFrame {
             refreshTable();
         } catch (ItemNotAvailableException ex) {
             showError("Cannot borrow", ex.getMessage());
+        } catch (MemberNotFoundException e) {
+            throw new RuntimeException(e);
         }
     }
 
@@ -146,9 +146,7 @@ public class MainFrame extends JFrame {
         }
     }
 
-    // ------------------------------------------------------------------
-    // helpers
-    // ------------------------------------------------------------------
+
     private String selectedItemId() {
         int row = table.getSelectedRow();
         if (row < 0) {

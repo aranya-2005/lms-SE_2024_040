@@ -1,6 +1,7 @@
 package lms.service;
 
 import lms.exception.ItemNotAvailableException;
+import lms.exception.MemberNotFoundException;
 import lms.model.*;
 
 import java.util.List;
@@ -25,7 +26,7 @@ public class LibraryController {
         }
     }
 
-    public void borrow(String itemId, String memberId) throws ItemNotAvailableException {
+    public void borrow(String itemId, String memberId) throws ItemNotAvailableException , MemberNotFoundException {
         library.borrowItem(itemId, memberId);
     }
 
