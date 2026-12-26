@@ -18,8 +18,6 @@ public class GuiMain {
 
 //        library.addMember(new Member("M001", "Nimal",3));
 //        library.addMember(new Member("M002", "Kamala",5));
-
-        library.addItem(new Magazine("G001", "Software Weekly", 42));
         library.addMember(new Student("M001", "Nadeesha Perera"));
         library.addMember(new Staff("M002", "Mr. Kasun Silva"));
 
