@@ -102,7 +102,7 @@ public class MainFrame extends JFrame {
         borrowButton.addActionListener(e -> onBorrow());
         returnButton.addActionListener(e -> onReturn());
         searchButton.addActionListener(e -> refreshTable());
-        searchField.addActionListener(e -> refreshTable());  
+        searchField.addActionListener(e -> refreshTable());
         reportButton.addActionListener(e -> JOptionPane.showMessageDialog(this,
                 controller.loanReport(), "Loan report", JOptionPane.INFORMATION_MESSAGE));
     }
