@@ -1,10 +1,8 @@
 package lms;
 
-import lms.model.Book;
-import lms.model.DVD;
-import lms.model.Magazine;
-import lms.model.Member;
+import lms.model.*;
 import lms.service.Library;
+import lms.service.LibraryController;
 import lms.ui.MainFrame;
 
 import javax.swing.SwingUtilities;
@@ -18,9 +16,13 @@ public class GuiMain {
         library.addItem(new DVD("D001", "Introduction to Java",20));
         library.addItem(new Magazine("G001", "Software Weekly",3));
 
-        library.addMember(new Member("M001", "Nimal",3));
-        library.addMember(new Member("M002", "Kamala",5));
+//        library.addMember(new Member("M001", "Nimal",3));
+//        library.addMember(new Member("M002", "Kamala",5));
 
-        SwingUtilities.invokeLater(() -> new MainFrame(library).setVisible(true));
-    }
+        library.addItem(new Magazine("G001", "Software Weekly", 42));
+        library.addMember(new Student("M001", "Nadeesha Perera"));
+        library.addMember(new Staff("M002", "Mr. Kasun Silva"));
+
+        LibraryController controller = new LibraryController(library);
+        SwingUtilities.invokeLater(() -> new MainFrame(controller).setVisible(true));       }
 }

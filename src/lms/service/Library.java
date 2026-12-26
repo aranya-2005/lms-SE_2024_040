@@ -120,4 +120,12 @@ public class Library {
     public List<Member> getMembers() {
         return members;
     }
+
+    public boolean hasItem(String id){
+        for (LibraryItem item : items){
+            if (item.getId().equals(id)) return true;
+
+        }
+        return false;
+    }
 }
