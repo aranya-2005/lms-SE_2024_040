@@ -35,6 +35,10 @@ public class Library {
         return items.exists(itemId);
     }
 
+    public boolean hasMember(String memberId) {
+        return members.exists(memberId);
+    }
+
     public void printAllLateFees(int daysLate) {
         System.out.println("--- Late fees if " + daysLate + " day(s) late ---");
         for (LibraryItem item : items.findAll()) {

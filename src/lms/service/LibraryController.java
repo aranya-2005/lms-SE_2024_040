@@ -1,5 +1,9 @@
 package lms.service;
 
+import lms.dao.ItemDAO;
+import lms.dao.LoanDAO;
+import lms.dao.MemberDAO;
+import lms.exception.DataAccessException;
 import lms.exception.ItemNotAvailableException;
 import lms.exception.MemberNotFoundException;
 import lms.model.*;
@@ -9,29 +13,79 @@ import java.util.List;
 public class LibraryController {
 
     private final Library library;
+    private final ItemDAO itemDAO;
+    private final MemberDAO memberDAO;
+    private final LoanDAO loanDAO;
 
-    public LibraryController(Library library) {
+    public LibraryController(Library library, ItemDAO itemDAO, MemberDAO memberDAO, LoanDAO loanDAO) {
         this.library = library;
+        this.itemDAO = itemDAO;
+        this.memberDAO = memberDAO;
+        this.loanDAO = loanDAO;
     }
 
     public void addItem(String type, String id, String title, String detail) {
         if (library.hasItem(id)) {
             throw new IllegalArgumentException("An item with id '" + id + "' already exists");
         }
-        switch (type) {
-            case "Book" -> library.addItem(new Book(id, title, detail));
-            case "DVD" -> library.addItem(new DVD(id, title, parseWholeNumber(detail, "Duration")));
-            case "Magazine" -> library.addItem(new Magazine(id, title, parseWholeNumber(detail, "Issue number")));
+        LibraryItem item = switch (type) {
+            case "Book" -> new Book(id, title, detail);
+            case "DVD" -> new DVD(id, title, parseWholeNumber(detail, "Duration"));
+            case "Magazine" -> new Magazine(id, title, parseWholeNumber(detail, "Issue number"));
             default -> throw new IllegalArgumentException("Unknown item type: " + type);
-        }
+        };
+        itemDAO.insert(item);
+        library.addItem(item);
     }
 
-    public void borrow(String itemId, String memberId) throws ItemNotAvailableException , MemberNotFoundException {
+    public void borrow(String itemId, String memberId)
+            throws ItemNotAvailableException, MemberNotFoundException {
         library.borrowItem(itemId, memberId);
+        try {
+            loanDAO.recordLoan(itemId, memberId);
+        } catch (DataAccessException e) {
+            library.returnItem(itemId);
+            throw e;
+        }
     }
 
     public void giveBack(String itemId) throws ItemNotAvailableException {
         library.returnItem(itemId);
+        loanDAO.recordReturn(itemId);
+    }
+
+    public void loadFromDatabase() {
+        for (LibraryItem item : itemDAO.findAll()) {
+            library.addItem(item);
+        }
+        for (Member member : memberDAO.findAll()) {
+            library.addMember(member);
+        }
+
+        for (LoanDAO.OpenLoan loan : loanDAO.findOpenLoans()) {
+            try {
+                library.borrowItem(loan.itemId(), loan.memberId());
+            } catch (ItemNotAvailableException | MemberNotFoundException e) {
+                throw new DataAccessException("Stored loan of " + loan.itemId() + " could not be restored", e);
+            }
+        }
+    }
+
+    public void addMember(String type, String id, String name) {
+        if (library.hasMember(id)) {
+            throw new IllegalArgumentException("A member with id '" + id + "' already exists");
+        }
+        Member member = switch (type) {
+            case "STUDENT" -> new Student(id, name);
+            case "STAFF" -> new Staff(id, name);
+            default -> throw new IllegalArgumentException("Unknown member type: " + type);
+        };
+        memberDAO.insert(member);
+        library.addMember(member);
+    }
+
+    public List<String[]> loanHistory() {
+        return loanDAO.history();
     }
 
     public List<LibraryItem> getItems() { return library.getItems(); }
