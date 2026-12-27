@@ -25,7 +25,7 @@ public class GuiMain {
         LoanDAO loanDAO = new LoanDAO();
 
         seedIfEmpty(itemDAO, memberDAO);
-        
+
         LibraryController controller =
                 new LibraryController(new Library(), itemDAO, memberDAO, loanDAO);
         controller.loadFromDatabase();
