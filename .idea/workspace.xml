@@ -6,8 +6,7 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="4bfccb1c-6261-45ba-94da-7b38878f1ec8" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/src/lms/ui/ImportWorker.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/lms/ui/MainFrame.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/lms/ui/MainFrame.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -161,7 +160,7 @@
       <recent name="D:\lms-SE_2024_040\src\lms\model" />
     </key>
   </component>
-  <component name="RunManager" selected="Application.DaoDemo">
+  <component name="RunManager" selected="Application.GuiMain">
     <configuration name="DaoDemo" type="Application" factoryName="Application" nameIsGenerated="true">
       <option name="MAIN_CLASS_NAME" value="lms.DaoDemo" />
       <module name="lms-SE_2024_040" />
