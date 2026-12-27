@@ -7,6 +7,8 @@
   <component name="ChangeListManager">
     <list default="true" id="4bfccb1c-6261-45ba-94da-7b38878f1ec8" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/lms/ui/ImportWorker.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/lms/ui/ImportWorker.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/lms/ui/MainFrame.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/lms/ui/MainFrame.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -50,25 +52,6 @@
   </component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="0.0" />
-      <entry key="MS500" value="0.0" />
-      <entry key="S2" value="0.0" />
-      <entry key="S5" value="0.0" />
-      <entry key="S10" value="0.0" />
-      <entry key="S30" value="6.277237629781448E-114" />
-      <entry key="S60" value="3.543079915222462E-57" />
-      <entry key="M2" value="8.418702256358087E-29" />
-      <entry key="M5" value="9.244822945280363E-12" />
-      <entry key="M10" value="5.655888566752706E-6" />
-      <entry key="M15" value="6.053150223781509E-4" />
-      <entry key="M30" value="0.0868527694587855" />
-      <entry key="H1" value="1.1952733047025599" />
-      <entry key="H2" value="4.589488464446668" />
-      <entry key="H4" value="9.065945413950017" />
-      <entry key="D1" value="16.050183532890316" />
-      <entry key="W1" value="17.707436456630468" />
-    </decayedCancelled>
-    <decayedSelected>
       <entry key="MS100" value="1.0" />
       <entry key="MS500" value="1.0" />
       <entry key="S2" value="1.0" />
@@ -77,34 +60,53 @@
       <entry key="S30" value="1.0" />
       <entry key="S60" value="1.0" />
       <entry key="M2" value="1.0" />
-      <entry key="M5" value="1.000000000011075" />
-      <entry key="M10" value="1.0000078045745395" />
-      <entry key="M15" value="1.0010127838922092" />
-      <entry key="M30" value="1.1904158401462732" />
-      <entry key="H1" value="3.9998172102421825" />
-      <entry key="H2" value="13.263484974131794" />
-      <entry key="H4" value="25.958261161776278" />
-      <entry key="D1" value="46.261256252543276" />
-      <entry key="W1" value="51.13732127380928" />
+      <entry key="M5" value="1.0000000000092348" />
+      <entry key="M10" value="1.0000056528511012" />
+      <entry key="M15" value="1.0006050982821166" />
+      <entry key="M30" value="1.0868372187317696" />
+      <entry key="H1" value="2.1951662948681916" />
+      <entry key="H2" value="5.589283017127142" />
+      <entry key="H4" value="10.065742494273502" />
+      <entry key="D1" value="17.050123658119468" />
+      <entry key="W1" value="18.707427019885728" />
+    </decayedCancelled>
+    <decayedSelected>
+      <entry key="MS100" value="0.039830019603726945" />
+      <entry key="MS500" value="0.5248583418115337" />
+      <entry key="S2" value="0.8511586675100239" />
+      <entry key="S5" value="0.9375710964571098" />
+      <entry key="S10" value="0.9682825499083982" />
+      <entry key="S30" value="0.9893137269832234" />
+      <entry key="S60" value="0.9946425121535996" />
+      <entry key="M2" value="0.9973176585991043" />
+      <entry key="M5" value="0.9989261988187432" />
+      <entry key="M10" value="0.9994707555784123" />
+      <entry key="M15" value="1.000654359329048" />
+      <entry key="M30" value="1.190202699772272" />
+      <entry key="H1" value="3.9994591165949083" />
+      <entry key="H2" value="13.262891237497175" />
+      <entry key="H4" value="25.95768014769365" />
+      <entry key="D1" value="46.26108367619164" />
+      <entry key="W1" value="51.137294021425866" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="2.33142019013648E-11" />
-      <entry key="MS500" value="0.0074735012350927695" />
-      <entry key="S2" value="0.2940228125727412" />
-      <entry key="S5" value="0.6128474890651837" />
-      <entry key="S10" value="0.7828457632670587" />
-      <entry key="S30" value="0.9216345246882116" />
-      <entry key="S60" value="0.9600179814400414" />
-      <entry key="M2" value="0.9798050731854991" />
-      <entry key="M5" value="0.9918725549479002" />
-      <entry key="M10" value="0.9959414221046594" />
-      <entry key="M15" value="0.998899526151418" />
-      <entry key="M30" value="1.275729670275354" />
-      <entry key="H1" value="5.1930460382844625" />
-      <entry key="H2" value="17.849895500256352" />
-      <entry key="H4" value="35.021276284352055" />
-      <entry key="D1" value="62.31058360281216" />
-      <entry key="W1" value="68.84462285157187" />
+      <entry key="MS100" value="0.03983001960465555" />
+      <entry key="MS500" value="0.528780871277311" />
+      <entry key="S2" value="1.1014187328769878" />
+      <entry key="S5" value="1.5121591887409407" />
+      <entry key="S10" value="1.7262984417496121" />
+      <entry key="S30" value="1.9010994135189296" />
+      <entry key="S60" value="1.94951720892575" />
+      <entry key="M2" value="1.9744945600719903" />
+      <entry key="M5" value="1.989733679823448" />
+      <entry key="M10" value="1.9948695121333906" />
+      <entry key="M15" value="1.9981837963415765" />
+      <entry key="M30" value="2.2753222077259747" />
+      <entry key="H1" value="6.192491590336714" />
+      <entry key="H2" value="18.84905168933192" />
+      <entry key="H4" value="36.02047003355332" />
+      <entry key="D1" value="63.310347424410985" />
+      <entry key="W1" value="69.84458562959009" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -124,6 +126,7 @@
     "Application.DaoDemo.executor": "Run",
     "Application.GuiMain.executor": "Run",
     "Application.Main.executor": "Run",
+    "Application.RaceDemo.executor": "Run",
     "Downloaded.Files.Path.Enabled": "false",
     "ModuleVcsDetector.initialDetectionPerformed": "true",
     "Repository.Attach.Annotations": "false",
@@ -150,6 +153,7 @@
     "project.structure.last.edited": "Modules",
     "project.structure.proportion": "0.15",
     "project.structure.side.proportion": "0.2",
+    "settings.editor.selected.configurable": "preferences.fileTypes",
     "to.speed.mode.migration.done": "true"
   }
 }]]></component>
@@ -187,9 +191,28 @@
         <option name="Make" enabled="true" />
       </method>
     </configuration>
+    <configuration name="RaceDemo" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
+      <option name="MAIN_CLASS_NAME" value="lms.RaceDemo" />
+      <module name="lms-SE_2024_040" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="lms.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <list>
+      <item itemvalue="Application.DaoDemo" />
+      <item itemvalue="Application.RaceDemo" />
+      <item itemvalue="Application.GuiMain" />
+    </list>
     <recent_temporary>
       <list>
         <item itemvalue="Application.GuiMain" />
+        <item itemvalue="Application.RaceDemo" />
         <item itemvalue="Application.GuiMain" />
         <item itemvalue="Application.GuiMain" />
         <item itemvalue="Application.GuiMain" />
