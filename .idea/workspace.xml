@@ -1,36 +1,33 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
-  <component name="AgentSessionsTreeProjectOrder"><![CDATA[{}]]></component>
-  <component name="AirCodeReview"><![CDATA[{
-  "review": {
-    "session": {
-      "workspaceId": {
-        "value": "D:/lms-SE_2024_040"
+  <component name="AgentSessionsTreeProjectOrder">{}</component>
+  <component name="AirCodeReview">{
+  &quot;review&quot;: {
+    &quot;session&quot;: {
+      &quot;workspaceId&quot;: {
+        &quot;value&quot;: &quot;D:/lms-SE_2024_040&quot;
       },
-      "localSessionIdentity": {
-        "projectDirectory": "D:/lms-SE_2024_040",
-        "localSessionId": "local:22a3b8fd-f00e-4fdd-9b6c-13ea470760de"
+      &quot;localSessionIdentity&quot;: {
+        &quot;projectDirectory&quot;: &quot;D:/lms-SE_2024_040&quot;,
+        &quot;localSessionId&quot;: &quot;local:22a3b8fd-f00e-4fdd-9b6c-13ea470760de&quot;
       }
     },
-    "fileReads": [
+    &quot;fileReads&quot;: [
       {
-        "path": "D:/lms-SE_2024_040/.gitignore",
-        "algorithm": "SHA-256",
-        "value": "c1aa1cd531018259f13b12db871eac8733d9b1790b101c53b95efce399348005"
+        &quot;path&quot;: &quot;D:/lms-SE_2024_040/.gitignore&quot;,
+        &quot;algorithm&quot;: &quot;SHA-256&quot;,
+        &quot;value&quot;: &quot;c1aa1cd531018259f13b12db871eac8733d9b1790b101c53b95efce399348005&quot;
       }
     ],
-    "id": "98ebefb4-6bf0-4288-99f4-fd1da61ab95f"
+    &quot;id&quot;: &quot;98ebefb4-6bf0-4288-99f4-fd1da61ab95f&quot;
   }
-}]]></component>
+}</component>
   <component name="AirSandboxBuildReloadHold">{}</component>
   <component name="AutoImportSettings">
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
     <list default="true" id="4bfccb1c-6261-45ba-94da-7b38878f1ec8" name="Changes" comment="">
-      <change beforePath="$PROJECT_DIR$/.gitignore" beforeDir="false" afterPath="$PROJECT_DIR$/.gitignore" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/misc.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/misc.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/modules.xml" beforeDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
@@ -161,7 +158,7 @@
     "RunOnceActivity.typescript.service.memoryLimit.init": "true",
     "codeWithMe.voiceChat.enabledByDefault": "false",
     "com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultModelSelectionForGA.v1": "true",
-    "git-widget-placeholder": "week12-threads-final",
+    "git-widget-placeholder": "main",
     "ignore.virus.scanning.warn.message": "true",
     "junie.onboarding.icon.badge.shown": "true",
     "kotlin-language-version-configured": "true",
