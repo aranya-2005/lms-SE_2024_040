@@ -5,6 +5,7 @@ import lms.exception.ItemNotAvailableException;
 import lms.exception.MemberNotFoundException;
 import lms.model.*;
 import lms.service.LibraryController;
+import lms.service.OverdueChecker;
 
 import javax.swing.*;
 import javax.swing.table.DefaultTableModel;
@@ -21,6 +22,9 @@ public class MainFrame extends JFrame {
     private final JTextField detailField = new JTextField(12);
     private final JComboBox<String> typeBox = new JComboBox<>(new String[]{"Book", "DVD", "Magazine"});
     private final JComboBox<String> memberBox = new JComboBox<>();
+    private final JLabel overdueLabel = new JLabel("Overdue: checking...");
+    private final JProgressBar progressBar = new JProgressBar(0, 100);
+
 
     private final JButton addButton = new JButton("Add Item");
     private final JButton borrowButton = new JButton("Borrow");
@@ -30,6 +34,7 @@ public class MainFrame extends JFrame {
     private final JButton searchButton = new JButton("Search");
     private final JButton newMemberButton = new JButton("New Member...");
     private final JButton historyButton = new JButton("Loan History");
+    private final JButton importButton = new JButton("Import Sample Books");
 
     private final JLabel statusLabel = new JLabel(" Ready");
 
@@ -63,6 +68,7 @@ public class MainFrame extends JFrame {
         libraryBox.add(newMemberButton);
         libraryBox.add(reportButton);
         libraryBox.add(historyButton);
+        libraryBox.add(importButton);
         JPanel westTop = new JPanel(new BorderLayout(0, 10));
         westTop.add(form, BorderLayout.NORTH);
         westTop.add(libraryBox, BorderLayout.CENTER);
@@ -91,6 +97,13 @@ public class MainFrame extends JFrame {
         south.add(statusLabel, BorderLayout.WEST);
         south.add(buttons, BorderLayout.EAST);
 
+        progressBar.setStringPainted(true);
+        progressBar.setPreferredSize(new Dimension(170, 20));
+        JPanel monitor = new JPanel(new FlowLayout(FlowLayout.CENTER, 10, 6));
+        monitor.add(overdueLabel);
+        monitor.add(progressBar);
+        south.add(monitor, BorderLayout.CENTER);
+
         setLayout(new BorderLayout());
         add(north, BorderLayout.NORTH);
         add(west, BorderLayout.WEST);
@@ -100,11 +113,12 @@ public class MainFrame extends JFrame {
         wireEvents();
 
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        setSize(1020, 480);
+        setSize(1020, 600);
         setLocationRelativeTo(null);
 
         loadMembers();
         refreshTable();
+        startOverdueChecker();
     }
 
 
@@ -116,6 +130,7 @@ public class MainFrame extends JFrame {
         searchField.addActionListener(e -> refreshTable());
         newMemberButton.addActionListener(e -> onNewMember());
         historyButton.addActionListener(e -> onLoanHistory());
+        importButton.addActionListener(e -> onImport());
         reportButton.addActionListener(e -> JOptionPane.showMessageDialog(this,
                 controller.loanReport(), "Loan report", JOptionPane.INFORMATION_MESSAGE));
     }
@@ -198,6 +213,32 @@ public class MainFrame extends JFrame {
         } catch (DataAccessException ex) {
             showError("Cannot load history", ex.getMessage());
         }
+    }
+
+    private void onImport() {
+        importButton.setEnabled(false);
+        progressBar.setValue(0);
+        progressBar.setString(null);
+        setStatus("Importing sample books...");
+        new ImportWorker(controller, progressBar,
+                added -> {
+                    refreshTable();
+                    importButton.setEnabled(true);
+                    setStatus("Import finished");
+                },
+                message -> {
+                    importButton.setEnabled(true);
+                    showError("Import failed", message);
+                }).execute();
+    }
+
+    private void startOverdueChecker() {
+        OverdueChecker checker = new OverdueChecker(controller, 2000, count ->
+                SwingUtilities.invokeLater(() -> overdueLabel.setText(
+                        "Overdue (>" + controller.getLoanDays() + " days): " + count)));
+        Thread thread = new Thread(checker, "overdue-checker");
+        thread.setDaemon(true);
+        thread.start();
     }
 
     private String selectedItemId() {

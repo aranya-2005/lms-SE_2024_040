@@ -25,13 +25,11 @@ public class Book extends LibraryItem implements Reservable {
     @Override
     public void reserve(Member m) {
         reservedBy = m;
-        System.out.println(getTitle() + " reserved for " + m.getName());
     }
 
     @Override
     public void cancelReservation() {
         reservedBy = null;
-        System.out.println("Reservation cancelled for " + getTitle());
     }
 
     @Override

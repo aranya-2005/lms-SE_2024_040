@@ -24,7 +24,7 @@ public class LibraryController {
         this.loanDAO = loanDAO;
     }
 
-    public void addItem(String type, String id, String title, String detail) {
+    public synchronized void addItem(String type, String id, String title, String detail) {
         if (library.hasItem(id)) {
             throw new IllegalArgumentException("An item with id '" + id + "' already exists");
         }
@@ -38,7 +38,7 @@ public class LibraryController {
         library.addItem(item);
     }
 
-    public void borrow(String itemId, String memberId)
+    public synchronized void borrow(String itemId, String memberId)
             throws ItemNotAvailableException, MemberNotFoundException {
         library.borrowItem(itemId, memberId);
         try {
@@ -49,7 +49,7 @@ public class LibraryController {
         }
     }
 
-    public void giveBack(String itemId) throws ItemNotAvailableException {
+    public synchronized void giveBack(String itemId) throws ItemNotAvailableException {
         library.returnItem(itemId);
         loanDAO.recordReturn(itemId);
     }
@@ -71,7 +71,7 @@ public class LibraryController {
         }
     }
 
-    public void addMember(String type, String id, String name) {
+    public synchronized void addMember(String type, String id, String name) {
         if (library.hasMember(id)) {
             throw new IllegalArgumentException("A member with id '" + id + "' already exists");
         }
@@ -110,5 +110,19 @@ public class LibraryController {
         } catch (NumberFormatException e) {
             throw new IllegalArgumentException(label + " must be a whole number");
         }
+    }
+
+    public boolean hasItem(String itemId) {
+        return library.hasItem(itemId);
+    }
+
+    private static final int LOAN_DAYS = Integer.getInteger("lms.loan.days", 14);
+
+    public int getLoanDays() {
+        return LOAN_DAYS;
+    }
+
+    public int countOverdue() {
+        return loanDAO.countOverdue(LOAN_DAYS);
     }
 }

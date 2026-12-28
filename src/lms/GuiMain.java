@@ -4,16 +4,12 @@ import lms.dao.Database;
 import lms.dao.ItemDAO;
 import lms.dao.LoanDAO;
 import lms.dao.MemberDAO;
-import lms.model.Book;
-import lms.model.DVD;
-import lms.model.Magazine;
-import lms.model.Staff;
-import lms.model.Student;
+import lms.model.*;
 import lms.service.Library;
 import lms.service.LibraryController;
 import lms.ui.MainFrame;
 
-import javax.swing.SwingUtilities;
+import javax.swing.*;
 
 public class GuiMain {
 
